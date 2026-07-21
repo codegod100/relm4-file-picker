@@ -1,0 +1,13 @@
+[package]
+name = "relm4-file-picker"
+version = "0.1.0"
+edition = "2021"
+description = "Relm4 file picker using GTK FileDialog (xdg-desktop-portal)"
+license = "MIT"
+
+[dependencies]
+relm4 = "0.11"
+# Enable gtk::FileDialog (GTK ≥ 4.10, portal-backed). Same crate version as
+# relm4’s gtk re-export — Cargo unifies features onto that dependency.
+# (relm4’s gnome_44+ features also pull optional libadwaita; avoid that.)
+gtk4 = { version = "0.11", features = ["v4_10"] }
